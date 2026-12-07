@@ -2,7 +2,6 @@ package com.dokit.backend.service;
 
 import java.io.File;
 import java.io.IOException;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.List;
@@ -58,9 +57,15 @@ public class DocumentService {
 
         Document savedDoc = documentRepository.save(doc);
 
-        Path filePath = Paths.get(UPLOAD_DIR + savedDoc.getId() + "_" + file.getOriginalFilename());
-        Files.copy(file.getInputStream(), filePath);
-
+        // Path filePath = Paths.get(UPLOAD_DIR + savedDoc.getId() + "_" + file.getOriginalFilename());
+        // Files.copy(file.getInputStream(), filePath);
+        
+        Path filePath = Paths.get(UPLOAD_DIR)
+                .resolve(savedDoc.getId() + "_" + file.getOriginalFilename())
+                .toAbsolutePath();
+        // Moves/streams directly from Tomcat's disk temp file without loading bytes into JVM heap
+        file.transferTo(filePath);
+        
         ProcessingJob job = new ProcessingJob(savedDoc.getId());
         job.setOwnerId(ownerId); // <-- Attach the owner to the background job!
         ProcessingJob savedJob = jobRepository.save(job);
