@@ -6,8 +6,6 @@
 ![PostgreSQL 18](https://img.shields.io/badge/PostgreSQL-18-336791.svg)
 ![Docker](https://img.shields.io/badge/Docker-Multi--Stage-2496ED.svg)
 
-**Live Demo:** [Insert Vercel URL Here] | **Backend API:** [Insert Render URL Here]
-
 Dokit is a fault-tolerant, full-stack document processing engine built with Spring Boot, PostgreSQL, Apache Tika, and React. It decouples HTTP file ingestion from CPU- and I/O-intensive text extraction, using disk-backed streaming and bounded worker pools to ingest multi-gigabyte concurrent uploads inside a strict **512 MB JVM heap cap** with zero `OutOfMemoryError` crashes.
 
 ---
